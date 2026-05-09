@@ -37,13 +37,7 @@ export interface AttributePayload<K extends FixtureAttributeType> {
   value: FixtureAttributeMap[K];
 }
 
-type RequiredAttributes<K extends FixtureAttributeType> = Required<NonNullable<FixtureAttributeMap[K]>>;
 
-export type FixtureAttributeBuilder<K extends FixtureAttributeType> = {
-  [P in keyof RequiredAttributes<K>]: (
-    val: RequiredAttributes<K>[P]
-  ) => FixtureAttributeBuilder<K>;
-} & AttributePayload<K>;
 
 export function createFixtureAttribute<
   K extends FixtureAttributeType,
@@ -51,24 +45,24 @@ export function createFixtureAttribute<
 >(
   type: K,
   presets: P
-): { [Key in keyof P]: FixtureAttributeBuilder<K>; } & FixtureAttributeBuilder<K> {
+) : ((value: FixtureAttributeMap[K]) => {
+    type: K;
+    value: FixtureAttributeMap[K];
+}) & { [Key in keyof P]: AttributePayload<K>; } {
+  const withType = (value: FixtureAttributeMap[K]) => ({
+    type,
+    value,
+  });
   
-  const createProxy = (currentValue: FixtureAttributeMap[K]): FixtureAttributeBuilder<K> => {
-    return new Proxy({} as FixtureAttributeBuilder<K>, {
-      get(_, property: string) {
-        if (property === 'type') return type;
-        if (property === 'value') return currentValue;
+  const mappedPresets = {} as { [Key in keyof P]: AttributePayload<K>};
 
-        if (property in presets) {
-          return createProxy(presets[property] as FixtureAttributeMap[K]);
-        }
 
-        return (val: any) => createProxy({ ...currentValue, [property]: val });
-      }
-    });
-  };
+  Object.entries(presets).forEach(([k, v]) => {mappedPresets[k as keyof P] = withType(v)});
 
-  return createProxy({} as FixtureAttributeMap[K]) as any;
+  return Object.assign(
+    withType,
+    mappedPresets
+  )
 }
 
 
