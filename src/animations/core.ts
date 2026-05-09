@@ -2,7 +2,6 @@ import type { FixtureAttributeType, FixtureAttributeMap } from "../fixture/attri
 
 export type TimeMs = number;
 export type Normalized = number; // 0.0 til 1.0
-export type Transition = 'snap' | 'fade';
 export type Direction = 'forward' | 'backward' | 'bounce' | 'random';
 
 // Master Clock Context (Løser BPM time-warp problemet)

@@ -1,8 +1,23 @@
 import type { FixtureAttributeType, FixtureAttributeMap, AttributePayload } from "../fixture/attribute";
-import type { AnimationPayload, TimeMs, Normalized, Transition, Direction } from "./core";
+import type { AnimationPayload, TimeMs, Normalized, Direction } from "./core";
 import type { FixtureGroup } from "../fixture/group";
 
 export type BuilderStateInput = AttributePayload<any> | AttributePayload<any>[];
+
+export type TransitionFunction =
+  | 'linear'
+  | 'step'
+  | 'ease-in'
+  | 'ease-out'
+  | 'ease-in-out'
+  | 'bounce-in'
+  | 'bounce-out'
+  | 'bounce-in-out'    
+
+export interface Transition {
+  type: TransitionFunction
+  ms?: number
+}
 
 // --- WAVEFORM BUILDER (Continuous Math) ---
 export interface WaveformBuilder {
@@ -45,13 +60,17 @@ export interface ChaseBuilder {
 
 // --- TIMELINE BUILDER (Absolute Time/Percentage Steps) ---
 export interface TimelineBuilder {
+  // Accepts either absolute ms (1500) or percentage ('50%')
   at(
-    percentage: number, 
+    time: TimeMs | `${number}%`, 
     states: BuilderStateInput, 
     transition?: Transition
   ): this;
 
+  // Optional if absolute times are used; required if only using percentages.
+  // If omitted, the engine infers duration from the highest absolute time step.
   duration(ms: TimeMs): this;
+  
   loop(mode: 'forward' | 'bounce' | 'once'): this;
   
   // Distribution
