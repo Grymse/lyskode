@@ -1,4 +1,4 @@
-import type { AttributePayload, FixtureAttributeMap, FixtureAttributeType } from "./fixtureAttributes";
+import type { AttributePayload, FixtureAttributeMap, FixtureAttributeType } from "./fixture-attributes";
 import { type Lamp } from "./lamp";
 import type { Blend } from "./layering";
 import { type LampGroupTags } from "./tags";
