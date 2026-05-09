@@ -1,6 +1,6 @@
 import type { BuilderStateInput } from "./animations/fx-builder";
-import type { FixtureAttributeMap, FixtureAttributeType } from "./fixture-attributes";
-import { type Lamp } from "./fixture";
+import type { FixtureAttributeMap, FixtureAttributeType } from "./fixture/attribute";
+import { type Fixture } from "./fixture/core";
 import { Vector3 } from './utils/vector3';
 
 /**
@@ -8,28 +8,28 @@ import { Vector3 } from './utils/vector3';
  */
 export const Is = {
   // Tekniske traits
-  dimmable: (l: Lamp) => l.has('dimmer'),
-  movable: (l: Lamp) => l.has('movement'),
-  color: (l: Lamp) => l.has('color'),
+  dimmable: (l: Fixture) => l.has('dimmer'),
+  movable: (l: Fixture) => l.has('movement'),
+  color: (l: Fixture) => l.has('color'),
   
   // Status
-  on: (l: Lamp) => !!l.flatten.get('dimmer')?.dimmer,
+  on: (l: Fixture) => !!l.flatten.get('dimmer')?.dimmer,
   
   // Metadata & Tags
-  tagged: (key: string, value?: string) => (l: Lamp) => l.hasTag(key, value),
-  inZone: (zone: string) => (l: Lamp) => l.hasTag('zone', zone),
+  tagged: (key: string, value?: string) => (l: Fixture) => l.hasTag(key, value),
+  inZone: (zone: string) => (l: Fixture) => l.hasTag('zone', zone),
 };
 
 /**
  * Utility: By (Comparators)
  */
 export const By = {
-  address: (a: Lamp, b: Lamp) => a.address - b.address,
-  id: (a: Lamp, b: Lamp) => a.id.localeCompare(b.id),
+  address: (a: Fixture, b: Fixture) => a.address - b.address,
+  id: (a: Fixture, b: Fixture) => a.id.localeCompare(b.id),
   
-  x: (a: Lamp, b: Lamp) => a.position.x - b.position.x,
-  y: (a: Lamp, b: Lamp) => a.position.y - b.position.y,
-  z: (a: Lamp, b: Lamp) => a.position.z - b.position.z,
+  x: (a: Fixture, b: Fixture) => a.position.x - b.position.x,
+  y: (a: Fixture, b: Fixture) => a.position.y - b.position.y,
+  z: (a: Fixture, b: Fixture) => a.position.z - b.position.z,
   
   // Sort along a given direction (angle) in 3D by projecting positions onto the direction
   angle: (direction: Vector3) => {
@@ -37,12 +37,12 @@ export const By = {
     const nx = direction.x / len;
     const ny = direction.y / len;
     const nz = direction.z / len;
-    return (a: Lamp, b: Lamp) =>
+    return (a: Fixture, b: Fixture) =>
       (a.position.x * nx + a.position.y * ny + a.position.z * nz) -
       (b.position.x * nx + b.position.y * ny + b.position.z * nz);
   },
   
-  distanceTo: (position: Vector3) => (a: Lamp, b: Lamp) =>
+  distanceTo: (position: Vector3) => (a: Fixture, b: Fixture) =>
     position.squaredDistance(a.position) - position.squaredDistance(b.position),
   
   random: () => Math.random() - 0.5
