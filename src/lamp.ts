@@ -1,5 +1,6 @@
-import type { AttributeState, Blend, FixtureAttribute, FixtureAttributeType } from "./attributes/fixture-attributes";
+import type { AttributePayload, FixtureAttributeMap, FixtureAttributeType } from "./fixtureAttributes";
 import { type LampGroup } from "./lamp-group";
+import type { Blend } from "./layering";
 import type { Vector3 } from "./vector3";
 
 export interface Lamp {
@@ -26,10 +27,11 @@ export interface Lamp {
     readonly rdmType?: string;    // If applicable
   };
   
-
   // Transform and set
   transform(f: (l: Lamp) => Lamp): Lamp;
-  set<T extends FixtureAttributeType>(attribute: FixtureAttribute<T>, mode?: Blend): Lamp;
+  set<T extends FixtureAttributeType>(attribute: AttributePayload<T>, mode?: Blend): Lamp;
+  add<T extends FixtureAttributeType>(attribute: AttributePayload<T>): Lamp;
+  subtract<T extends FixtureAttributeType>(attribute: AttributePayload<T>): Lamp;
   clear(attribute?: FixtureAttributeType): Lamp;
 
   // layers
@@ -38,8 +40,8 @@ export interface Lamp {
   get flatten(): Lamp;
   
   // Selection and filter
-  get<T extends FixtureAttributeType>(attribute: T): AttributeState[T];
-  get(): AttributeState;
+  get<T extends FixtureAttributeType>(attribute: T): FixtureAttributeMap[T];
+  get(): FixtureAttributeMap;
   has(attribute: FixtureAttributeType): boolean;
   toGroup(): LampGroup
 

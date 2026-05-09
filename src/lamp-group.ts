@@ -1,5 +1,6 @@
-import type { AttributeState, Blend, FixtureAttribute, FixtureAttributeType } from "./attributes/fixture-attributes";
+import type { AttributePayload, FixtureAttributeMap, FixtureAttributeType } from "./fixtureAttributes";
 import { type Lamp } from "./lamp";
+import type { Blend } from "./layering";
 import { type LampGroupTags } from "./tags";
 
 type LampArray = Array<Lamp | LampGroup | Array<Lamp | LampGroup>>
@@ -14,10 +15,9 @@ export interface LampGroup {
 
   // Transform and set
   transform(f: (l: Lamp) => Lamp): LampGroup;
-  set<T extends FixtureAttributeType>(attribute: FixtureAttribute<T>, mode?: Blend): LampGroup;
-  add<T extends FixtureAttributeType>(attribute: FixtureAttribute<T>): LampGroup;
-  subtract<T extends FixtureAttributeType>(attribute: FixtureAttribute<T>): LampGroup;
-  multiply<T extends FixtureAttributeType>(attribute: FixtureAttribute<T>): LampGroup;
+  set<T extends FixtureAttributeType>(attribute: AttributePayload<T>, mode?: Blend): LampGroup;
+  add<T extends FixtureAttributeType>(attribute: AttributePayload<T>): LampGroup;
+  subtract<T extends FixtureAttributeType>(attribute: AttributePayload<T>): LampGroup;
   clear(attribute?: FixtureAttributeType): LampGroup;
 
   // layers
@@ -26,8 +26,8 @@ export interface LampGroup {
   get flatten(): LampGroup;
   
   // Selection and filter
-  get<T extends FixtureAttributeType>(attribute: T): Array<AttributeState[T]>;
-  get(): Array<AttributeState>;
+  get<T extends FixtureAttributeType>(attribute: T): Array<FixtureAttributeMap[T]>;
+  get(): Array<FixtureAttributeMap>;
   filter(p: (l: Lamp) => boolean): LampGroup;
   map<T>(f: (l: Lamp) => T): T[];
   flatmap<T>(f: (l: Lamp) => T[]): T[];
