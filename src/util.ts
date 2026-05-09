@@ -11,7 +11,8 @@ export const Is = {
   color: (l: Lamp) => l.has('color'),
   
   // Status
-  on: (l: Lamp) => l.flatten.get('intensity') > 0, // TODO: Dimmable ?
+  // on: (l: Lamp) => l.flatten.get('intensity') > 0, // TODO: Dimmable ?
+  // on: (l: Lamp) => (l.flatten.get('intensity') ?? 0) > 0, // TODO: Dimmable ?
   
   // Metadata & Tags
   tagged: (key: string, value?: string) => (l: Lamp) => l.hasTag(key, value),
