@@ -1,9 +1,11 @@
-import type { AttributePayload, FixtureAttributeMap, FixtureAttributeType } from "./fixture-attributes";
-import { type LampGroup } from "./lamp-group";
-import type { Blend } from "./layering";
-import type { Vector3 } from "./vector3";
+import type { AnimationPayload } from "../animations/core";
+import type { AttributePayload, FixtureAttributeMap, FixtureAttributeType } from "./attribute";
+import { type FixtureGroup } from "./group";
+import type { Blend } from "../utils/layering";
+import type { Vector3 } from "../utils/vector3";
+import { type Tags } from "../utils/tags";
 
-export interface Lamp {
+export interface Fixture {
   // --- Identity & Patch ---
   readonly id: string;           // User-defined ID (e.g., "Wash 01")
   readonly universe: number;      // DMX Universe
@@ -15,7 +17,7 @@ export interface Lamp {
   readonly rotation: Vector3;     // pitch, roll, yaw (essential for moving heads)
 
   // --- Metadata & Customization ---
-  readonly tags: Map<string, string>;
+  readonly tags: Tags;
 
   // --- OFL Integration (The "Blueprint") ---
   readonly fixture: {
@@ -28,26 +30,27 @@ export interface Lamp {
   };
   
   // Transform and set
-  transform(f: (l: Lamp) => Lamp): Lamp;
-  set<T extends FixtureAttributeType>(attribute: AttributePayload<T>, mode?: Blend): Lamp;
-  add<T extends FixtureAttributeType>(attribute: AttributePayload<T>): Lamp;
-  subtract<T extends FixtureAttributeType>(attribute: AttributePayload<T>): Lamp;
-  clear(attribute?: FixtureAttributeType): Lamp;
+  transform(f: (l: Fixture) => Fixture): Fixture;
+  set<T extends FixtureAttributeType>(attribute: AttributePayload<T>, mode?: Blend): Fixture;
+  animate(animation: AnimationPayload, mode?: Blend): FixtureGroup;
+  add<T extends FixtureAttributeType>(attribute: AttributePayload<T>): Fixture;
+  subtract<T extends FixtureAttributeType>(attribute: AttributePayload<T>): Fixture;
+  clear(attribute?: FixtureAttributeType): Fixture;
 
   // layers
-  layer(layer: number): Lamp;
-  get layers(): Lamp;
-  get flatten(): Lamp;
+  layer(layer: number): Fixture;
+  get layers(): Fixture;
+  get flatten(): Fixture;
   
   // Selection and filter
   get<T extends FixtureAttributeType>(attribute: T): FixtureAttributeMap[T];
   get(): FixtureAttributeMap;
   has(attribute: FixtureAttributeType): boolean;
-  toGroup(): LampGroup
+  toGroup(): FixtureGroup
 
   // Metadata
-  tag(key: string, value: string): Lamp;
-  hasTag(key: string, value?: string): Lamp;
+  tag(key: string, value: string): Fixture;
+  hasTag(key: string, value?: string): boolean;
   getTag(key: string): string | undefined;
   toString(): string;
 }

@@ -1,4 +1,4 @@
-export interface LampGroupTags {
+export interface Tags {
     isAny(key: string, value?: string): boolean;
     isAll(key: string, value?: string): boolean;
     get(): Record<string, string[]>;

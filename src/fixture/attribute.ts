@@ -37,8 +37,6 @@ export interface AttributePayload<K extends FixtureAttributeType> {
   value: FixtureAttributeMap[K];
 }
 
-
-
 export function createFixtureAttribute<
   K extends FixtureAttributeType,
   P extends Record<string, NonNullable<FixtureAttributeMap[K]>>

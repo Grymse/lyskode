@@ -1,18 +1,19 @@
-import { type Lamp } from "./lamp";
-import { Vector3 } from './vector3';
+import type { BuilderStateInput } from "./animations/fx-builder";
+import type { FixtureAttributeMap, FixtureAttributeType } from "./fixture-attributes";
+import { type Lamp } from "./fixture";
+import { Vector3 } from './utils/vector3';
 
 /**
  * Utility: Is (Predicates)
  */
 export const Is = {
   // Tekniske traits
-  dimmable: (l: Lamp) => l.has('color'),
+  dimmable: (l: Lamp) => l.has('dimmer'),
   movable: (l: Lamp) => l.has('movement'),
   color: (l: Lamp) => l.has('color'),
   
   // Status
-  // on: (l: Lamp) => l.flatten.get('intensity') > 0, // TODO: Dimmable ?
-  // on: (l: Lamp) => (l.flatten.get('intensity') ?? 0) > 0, // TODO: Dimmable ?
+  on: (l: Lamp) => !!l.flatten.get('dimmer')?.dimmer,
   
   // Metadata & Tags
   tagged: (key: string, value?: string) => (l: Lamp) => l.hasTag(key, value),
@@ -46,3 +47,17 @@ export const By = {
   
   random: () => Math.random() - 0.5
 };
+
+// En intern funktion i dit framework til at reducere et array af builders til ét state-objekt
+export function mergeBuilders(input: BuilderStateInput): Partial<FixtureAttributeMap> {
+  const builders = Array.isArray(input) ? input : [input];
+  
+  return builders.reduce((acc, builder) => {
+    return { ...acc, ...builder.value };
+  }, {} as Partial<FixtureAttributeMap>);
+}
+
+// Auto-detektering af keys (til brug i genereringen af 'affectedAttributes')
+export function extractAttributes(state: Partial<FixtureAttributeMap>): FixtureAttributeType[] {
+  return Object.keys(state) as FixtureAttributeType[];
+}
