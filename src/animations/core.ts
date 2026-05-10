@@ -1,4 +1,4 @@
-import type { FixtureAttributeType, FixtureAttributeMap } from "../fixture/attribute";
+import type { FixtureAttributeType, FixtureAttributeMap } from "../fixture/attributes/core";
 
 export type TimeMs = number;
 export type Normalized = number; // 0.0 til 1.0

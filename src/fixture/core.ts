@@ -1,9 +1,8 @@
 import type { AnimationPayload } from "../animations/core";
-import type { AttributePayload, FixtureAttributeMap, FixtureAttributeType } from "./attribute";
+import type { AttributePayload, FixtureAttributeMap, FixtureAttributeType } from "./attributes/core";
 import { type FixtureGroup } from "./group";
-import type { Blend } from "../utils/layering";
+import type { Blend } from "./layering";
 import type { Vector3 } from "../utils/vector3";
-import { type Tags } from "../utils/tags";
 
 export interface Fixture {
   // --- Identity & Patch ---
@@ -16,9 +15,6 @@ export interface Fixture {
   readonly position: Vector3;     // x, y, z
   readonly rotation: Vector3;     // pitch, roll, yaw (essential for moving heads)
 
-  // --- Metadata & Customization ---
-  readonly tags: Tags;
-
   // --- OFL Integration (The "Blueprint") ---
   readonly fixture: {
     readonly manufacturer: string;
@@ -30,7 +26,7 @@ export interface Fixture {
   };
   
   // Transform and set
-  transform(f: (l: Fixture) => Fixture): Fixture;
+  transform(f: (attributes: FixtureAttributeMap) => FixtureAttributeMap): Fixture;
   set<T extends FixtureAttributeType>(attribute: AttributePayload<T>, mode?: Blend): Fixture;
   animate(animation: AnimationPayload, mode?: Blend): FixtureGroup;
   add<T extends FixtureAttributeType>(attribute: AttributePayload<T>): Fixture;
@@ -49,8 +45,6 @@ export interface Fixture {
   toGroup(): FixtureGroup
 
   // Metadata
-  tag(key: string, value: string): Fixture;
-  hasTag(key: string, value?: string): boolean;
-  getTag(key: string): string | undefined;
   toString(): string;
+  readonly tags: Map<string, string>;
 }

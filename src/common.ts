@@ -1,23 +1,15 @@
 import type { BuilderStateInput } from "./animations/fx-builder";
-import type { FixtureAttributeMap, FixtureAttributeType } from "./fixture/attribute";
+import type { BuiltInFixtureAttributeMap, FixtureAttributeMap, FixtureAttributeType } from "./fixture/attributes/core";
 import { type Fixture } from "./fixture/core";
 import { Vector3 } from './utils/vector3';
 
 /**
  * Utility: Is (Predicates)
  */
-export const Is = {
-  // Tekniske traits
-  dimmable: (l: Fixture) => l.has('dimmer'),
-  movable: (l: Fixture) => l.has('movement'),
-  color: (l: Fixture) => l.has('color'),
-  
-  // Status
-  on: (l: Fixture) => !!l.flatten.get('dimmer')?.dimmer,
-  
-  // Metadata & Tags
-  tagged: (key: string, value?: string) => (l: Fixture) => l.hasTag(key, value),
-  inZone: (zone: string) => (l: Fixture) => l.hasTag('zone', zone),
+export const Has = {
+  tag: (key: string, value?: string) => (l: Fixture) => l.tags.isAny(key, value),
+  attribute: (attribute: keyof BuiltInFixtureAttributeMap) => (l: Fixture) => l.has(attribute),
+  light: (l: Fixture) => !!l.flatten.get('dimmer')?.dimmer,
 };
 
 /**

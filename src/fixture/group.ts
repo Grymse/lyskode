@@ -1,35 +1,18 @@
-import type { AnimationPayload } from "../animations/core";
-import type { AttributePayload, FixtureAttributeMap, FixtureAttributeType } from "./attribute";
+import type { FixtureAttributeConsumer } from "./attributes/consumer";
 import { type Fixture } from "./core";
-import type { Blend } from "../utils/layering";
-import { type Tags } from "../utils/tags";
+import type { Layered } from "./layering";
 
 type FixtureArray = Array<Fixture | FixtureGroup | Array<Fixture | FixtureGroup>>
 
-export interface FixtureGroup {
+export interface FixtureGroup extends Layered, FixtureAttributeConsumer {
   // Core Set Logic
   append(other: FixtureArray): FixtureGroup;
   prepend(other: FixtureArray): FixtureGroup;
   intersect(other: FixtureArray): FixtureGroup;
   remove(other: FixtureArray): FixtureGroup;
   xor(other: FixtureArray): FixtureGroup;
-
-  // Transform and set
-  transform(f: (l: Fixture) => Fixture): FixtureGroup;
-  set<T extends FixtureAttributeType>(attribute: AttributePayload<T>, mode?: Blend): FixtureGroup;
-  animate(animation: AnimationPayload, mode?: Blend): FixtureGroup;
-  add<T extends FixtureAttributeType>(attribute: AttributePayload<T>): FixtureGroup;
-  subtract<T extends FixtureAttributeType>(attribute: AttributePayload<T>): FixtureGroup;
-  clear(attribute?: FixtureAttributeType): FixtureGroup;
-
-  // layers
-  layer(layer: number): FixtureGroup;
-  get layers(): FixtureGroup;
-  get flatten(): FixtureGroup;
   
   // Selection and filter
-  get<T extends FixtureAttributeType>(attribute: T): Array<FixtureAttributeMap[T]>;
-  get(): Array<FixtureAttributeMap>;
   filter(p: (l: Fixture) => boolean): FixtureGroup;
   map<T>(f: (l: Fixture) => T): T[];
   flatmap<T>(f: (l: Fixture) => T[]): T[];
@@ -54,8 +37,8 @@ export interface FixtureGroup {
   forEach(f: (l: Fixture) => void): FixtureGroup;
 
   // Metadata
-  tag(key: string, value: string): FixtureGroup;
-  get tags(): Tags;
+  tagAll(key: string, value?: string): FixtureGroup;
+  removeTag(key: string, value?: string): FixtureGroup;
   toString(): string;
 
   // Creation

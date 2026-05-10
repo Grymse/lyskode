@@ -1,4 +1,4 @@
-import { Color, Dimmer, Movement } from "./fixture/attribute";
+import { Color, Dimmer, Movement } from "./fixture/attributes/core";
 import type { FixtureGroup } from "./fixture/group";
 import { Is } from "./common";
 

@@ -1,4 +1,4 @@
-import type { FixtureAttributeType, FixtureAttributeMap, AttributePayload } from "../fixture/attribute";
+import type { FixtureAttributeType, FixtureAttributeMap, AttributePayload } from "../fixture/attributes/core";
 import type { AnimationPayload, TimeMs, Normalized, Direction } from "./core";
 import type { FixtureGroup } from "../fixture/group";
 
@@ -70,7 +70,7 @@ export interface TimelineBuilder {
   // Optional if absolute times are used; required if only using percentages.
   // If omitted, the engine infers duration from the highest absolute time step.
   duration(ms: TimeMs): this;
-  
+
   loop(mode: 'forward' | 'bounce' | 'once'): this;
   
   // Distribution
